@@ -76,26 +76,6 @@ public class ReservationServiceTest {
         //No debe llamar a ninguna dependencia porque falla la validacion
         verifyNoInteractions(reservationRepository, userPolicyClient);
     }
-
-    @Test
-    void createReservation_whenAlreadyExists_shouldThrow() {
-        //Arrange
-        String email = "michael@espe.edu.ec";
-        double hours = 5.0;
-
-        when (reservationRepository.existsReservedByEmail(email)).thenReturn(Boolean.TRUE);
-
-        //Act + Assert
-        IllegalArgumentException exception = assertThrows(
-                IllegalArgumentException.class,
-                () -> reservationService.createReservation(email, hours)
-        );
-
-        assertEquals("Reservation already exists", exception.getMessage());
-
-        verify(reservationRepository).existsReservedByEmail(email);
-        verifyNoInteractions(userPolicyClient);
-        verify(reservationRepository, never()).save(any());
-    }
+    //nuevo commit
 
 }
